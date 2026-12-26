@@ -1,0 +1,20 @@
+{{ define "main" }}
+  {{ .Scratch.Set "scope" "list" }}
+  <header class="page-heading">
+    <h1>{{ .Title }}</h1>
+    {{ if .Content }}
+      <div class="page-heading__desc prose dark:prose-invert">
+        {{ .Content }}
+      </div>
+    {{ end }}
+  </header>
+
+  <section class="tag-cloud" aria-label="全部标签">
+    {{ range .Data.Terms.ByCount }}
+      <a class="tag-cloud__item" href="{{ .Page.RelPermalink }}">
+        <span class="tag-cloud__name">{{ .Page.Title | emojify }}</span>
+        <span class="tag-cloud__count">{{ .Count }}</span>
+      </a>
+    {{ end }}
+  </section>
+{{ end }}

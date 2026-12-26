@@ -78,8 +78,8 @@ summaryLength = 80
   [params.article]
     showDate = true
     showDateUpdated = false
-    showAuthor = true
-    showBreadcrumbs = true
+    showAuthor = false
+    showBreadcrumbs = false
     showDraftLabel = true
     showReadingTime = true
     showTableOfContents = true

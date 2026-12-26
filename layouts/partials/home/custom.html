@@ -29,16 +29,9 @@
         <a class="home-button home-button--primary" href="{{ "/posts/" | relLangURL }}">开始阅读</a>
         <a class="home-button home-button--ghost" href="{{ "/about/" | relLangURL }}">了解我</a>
       </div>
-
-      <div class="home-topics" aria-label="写作主题">
-        <span class="home-topic">投资与交易</span>
-        <span class="home-topic">社会观察</span>
-        <span class="home-topic">生活经验</span>
-        <span class="home-topic">长期主义</span>
-      </div>
     </div>
 
-    <aside class="home-hero__panel">
+    <div class="home-profile-strip">
       <div class="home-profile">
         {{ with $authorImage }}
           {{ $final := . }}
@@ -57,75 +50,55 @@
         </div>
       </div>
 
-      <div class="home-stats">
-        <div class="home-stat">
-          <span class="home-stat__label">文章</span>
-          <strong>{{ len $posts }}</strong>
+      <div class="home-profile-strip__side">
+        <div class="home-stats">
+          <div class="home-stat">
+            <strong>{{ len $posts }}</strong>
+            <span class="home-stat__label">篇文章</span>
+          </div>
+          <div class="home-stat">
+            <strong>{{ len site.Taxonomies.tags }}</strong>
+            <span class="home-stat__label">个标签</span>
+          </div>
+          <div class="home-stat">
+            <strong>{{ with $latestPost }}{{ .Date.Format "2006-01-02" }}{{ end }}</strong>
+            <span class="home-stat__label">最近更新</span>
+          </div>
         </div>
-        <div class="home-stat">
-          <span class="home-stat__label">标签</span>
-          <strong>{{ len site.Taxonomies.tags }}</strong>
-        </div>
-        <div class="home-stat">
-          <span class="home-stat__label">最近更新</span>
-          <strong>{{ with $latestPost }}{{ .Date.Format "2006-01-02" }}{{ end }}</strong>
-        </div>
-      </div>
 
-      <div class="home-profile__links">
-        {{ partialCached "author-links.html" . }}
+        <div class="home-profile__links">
+          {{ partialCached "author-links.html" . }}
+        </div>
       </div>
-    </aside>
+    </div>
   </section>
 
-  <section class="home-grid">
-    <article class="home-panel home-panel--manifesto">
-      <div class="home-panel__header">
-        <span class="home-panel__kicker">写作说明</span>
-        <h2>慢一点，写能留下来的东西</h2>
-      </div>
-      <div class="home-panel__body prose dark:prose-invert">
+  <section class="home-notes">
+    <article class="home-manifesto">
+      <span class="home-eyebrow">写作说明</span>
+      <h2>慢一点，写能留下来的东西</h2>
+      <div class="home-manifesto__body prose dark:prose-invert">
         {{ .Content }}
       </div>
     </article>
 
-    <article class="home-panel">
-      <div class="home-panel__header">
-        <span class="home-panel__kicker">推荐入口</span>
-        <h2>从这几篇开始认识这个博客</h2>
-      </div>
-      <div class="home-curated">
-        {{ range $path := $curatedPaths }}
+    <aside class="home-curated">
+      <span class="home-eyebrow">推荐入口</span>
+      <h2>从这几篇开始认识这个博客</h2>
+      <ol class="home-curated__list">
+        {{ range $i, $path := $curatedPaths }}
           {{ with site.GetPage $path }}
-            <a class="home-curated__item" href="{{ .RelPermalink }}">
-              <span class="home-curated__title">{{ .Title }}</span>
-              <span class="home-curated__meta">{{ .Date.Format "2006-01-02" }}</span>
-            </a>
+            <li>
+              <a class="home-curated__item" href="{{ .RelPermalink }}">
+                <span class="home-curated__index">{{ printf "%02d" (add $i 1) }}</span>
+                <span class="home-curated__title">{{ .Title }}</span>
+                <span class="home-curated__meta">{{ .Date.Format "2006-01-02" }}</span>
+              </a>
+            </li>
           {{ end }}
         {{ end }}
-      </div>
-    </article>
-
-    <article class="home-panel home-panel--compact">
-      <div class="home-panel__header">
-        <span class="home-panel__kicker">浏览方式</span>
-        <h2>按你喜欢的路径进入</h2>
-      </div>
-      <div class="home-links">
-        <a class="home-links__item" href="{{ "/posts/" | relLangURL }}">
-          <strong>文章列表</strong>
-          <span>按时间浏览全部文章</span>
-        </a>
-        <a class="home-links__item" href="{{ "/tags/" | relLangURL }}">
-          <strong>标签索引</strong>
-          <span>按主题快速找到内容</span>
-        </a>
-        <a class="home-links__item" href="{{ "/about/" | relLangURL }}">
-          <strong>关于作者</strong>
-          <span>了解这个站点从哪里来</span>
-        </a>
-      </div>
-    </article>
+      </ol>
+    </aside>
   </section>
 
   <section class="home-recent">
